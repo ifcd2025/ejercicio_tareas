@@ -57,7 +57,8 @@ function gestionarTarea(event) {
                 title: "¿Estás seguro?",
                 icon: "warning",
                 showCancelButton: true,
-                confirmButtonText: "Sí"
+                confirmButtonText: "Sí",
+                cancelButtonText: "No",
                 }).then((result) => {
                     if (result.isConfirmed) {
                         tareas.eliminarTarea(id);
@@ -65,11 +66,6 @@ function gestionarTarea(event) {
                         Almacenamiento.guardarTareas(tareas);
                     }
             });
-
-
-
-
-            
         } else if(target.tagName === "INPUT") {
             const tarea = tareas.tareas.find(t => t.id === id);
             if(target.checked) {
